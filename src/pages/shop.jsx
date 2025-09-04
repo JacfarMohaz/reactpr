@@ -1,10 +1,9 @@
-import Data from "../components/Data"
 import ProductList from "../components/productList"
 import axios from "axios"
 import { useEffect, useState } from "react"
 
 function Shop() {
-    // const [data, setData ]= useState([])
+    const [data, setData ]= useState([])
 
     const [search, setSearch] = useState("")
 
@@ -12,23 +11,23 @@ function Shop() {
 
     console.log(category)
 
-    // const handleReadData = () => {
-    //     axios.get("https://fakestoreapi.com/products").then((res) => {
-    //         setData(res.data)
-    //     }).catch(error => console.log(error))
-    // }
+    const handleReadData = () => {
+        axios.get("https://fakestoreapi.com/products").then((res) => {
+            setData(res.data)
+        }).catch(error => console.log(error))
+    }
 
     
 
-    const filterData = Data.filter((xog) => {
+    const filterData = data.filter((xog) => {
         const searchData = xog.title.toLowerCase().includes(search.toLowerCase()) || xog.category.toLowerCase().includes(search.toLowerCase())
         const selectedCategory = category ? xog.category === category : true
         return searchData && selectedCategory
     }) 
 
-    // useEffect(() => {
-    //     handleReadData()
-    // }, [])
+    useEffect(() => {
+        handleReadData()
+    }, [])
 
     return <div>
 
